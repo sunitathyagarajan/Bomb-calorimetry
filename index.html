@@ -978,6 +978,13 @@ function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt
 // Formulas are shown with subscript digits (C₁₀H₈); typing plain digits (C10H8) works too.
 function asciiDigits(str){ return String(str||'').replace(/[₀-₉]/g, d => String.fromCharCode(d.charCodeAt(0) - 8272)); }
 function subDigits(str){ return String(str||'').replace(/[0-9]/g, d => '₀₁₂₃₄₅₆₇₈₉'[+d]); }
+// Worked solutions: one paragraph per line, so subscripts and italics stay inside the sentence
+// (the .sol box is a grid, and a bare <sub> or <i> would otherwise become its own row).
+function solHTML(s){
+  s = String(s);
+  if(/<p[\s>]/.test(s)) return s;   // already split into paragraphs
+  return s.split('\n').filter(l => l.trim()).map(l => '<p>' + l.trim() + '</p>').join('');
+}
 function parseFormula(str){
   const s = asciiDigits(str).replace(/\s+/g,'');
   if(!s) return {error:'Enter a formula such as C₁₀H₈.'};
@@ -1613,8 +1620,8 @@ function showMcq(card, q, j){
     const id = 'pre-' + i, card = document.createElement('div'); card.className = 'q';
     let body = '';
     if(q.type === 'mcq') body = mcqBlock('pre', i, q).html;
-    if(q.type === 'num') body = '<div class="num-row"><input type="text" inputmode="decimal" id="' + id + '-in" aria-labelledby="' + id + '-q" autocomplete="off"><span class="unit">' + q.unit + '</span><button type="button" class="btn" id="' + id + '-chk">Check</button></div><div class="fb-slot" aria-live="polite"></div><details><summary>Worked solution</summary><div class="sol">' + q.sol + '</div></details>';
-    if(q.type === 'short') body = '<textarea id="' + id + '-ta" rows="4" aria-labelledby="' + id + '-q" placeholder="Type your answer"></textarea><details><summary>Model answer</summary><div class="sol">' + q.sol + '</div></details>';
+    if(q.type === 'num') body = '<div class="num-row"><input type="text" inputmode="decimal" id="' + id + '-in" aria-labelledby="' + id + '-q" autocomplete="off"><span class="unit">' + q.unit + '</span><button type="button" class="btn" id="' + id + '-chk">Check</button></div><div class="fb-slot" aria-live="polite"></div><details><summary>Worked solution</summary><div class="sol">' + solHTML(q.sol) + '</div></details>';
+    if(q.type === 'short') body = '<textarea id="' + id + '-ta" rows="4" aria-labelledby="' + id + '-q" placeholder="Type your answer"></textarea><details><summary>Model answer</summary><div class="sol">' + solHTML(q.sol) + '</div></details>';
     card.innerHTML = '<div class="q-head"><span class="q-no">D' + (i+1) + '</span><div><div class="q-text" id="' + id + '-q">' + q.q + '</div><div class="q-body">' + body + '</div></div></div>';
     box.appendChild(card);
     if(q.type === 'mcq'){
@@ -1645,7 +1652,7 @@ function showMcq(card, q, j){
   POSTLAB.forEach((q,i) => {
     const id = 'post-' + i, card = document.createElement('div'); card.className = 'q';
     const live = q.live ? '<div class="live"><span class="lt">From your worksheet</span><span data-live="' + q.live + '"></span></div>' : '';
-    card.innerHTML = '<div class="q-head"><span class="q-no">E' + (i+1) + '</span><div><div class="q-text" id="' + id + '-q">' + q.q + '</div><div class="q-body">' + live + '<textarea id="' + id + '-ta" rows="5" aria-labelledby="' + id + '-q" placeholder="Type your answer"></textarea><details><summary>What a complete answer includes</summary><div class="sol">' + q.g + '</div></details></div></div></div>';
+    card.innerHTML = '<div class="q-head"><span class="q-no">E' + (i+1) + '</span><div><div class="q-text" id="' + id + '-q">' + q.q + '</div><div class="q-body">' + live + '<textarea id="' + id + '-ta" rows="5" aria-labelledby="' + id + '-q" placeholder="Type your answer"></textarea><details><summary>What a complete answer includes</summary><div class="sol">' + solHTML(q.g) + '</div></details></div></div></div>';
     box.appendChild(card);
     const ta = $('#' + id + '-ta'); ta.value = typeof ANS[id] === 'string' ? ANS[id] : ''; ta.addEventListener('input', () => { ANS[id] = ta.value; saveAns(); });
   });
