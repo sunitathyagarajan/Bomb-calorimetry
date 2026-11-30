@@ -40,11 +40,13 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-/* Calibri draws smaller than the previous system font: font-size-adjust keeps the old letter height (x-height 0.508) */
-body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;margin:0;-webkit-text-size-adjust:100%;font-size-adjust:0.508}
+/* Text sizes: base raised from 16px to 20px (all rem sizes scale with it). Calibri draws smaller than the previous
+   system font, so font-size-adjust keeps its letters at the old height (x-height 0.508). */
+html{font-size:125%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:20px;line-height:1.6;margin:0;-webkit-text-size-adjust:100%;font-size-adjust:0.508}
 button,input,select,textarea{font-size-adjust:0.508}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-input,select,textarea,button{font-family:var(--font);font-size:15px;color:var(--ink)}
+input,select,textarea,button{font-family:var(--font);font-size:19px;color:var(--ink)}
 h1,h2,h3,h4{text-wrap:balance;line-height:1.25;margin:0;font-weight:600}
 p{margin:0}
 a{color:var(--accent)}
@@ -292,7 +294,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .run-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px}
 .run-inputs{display:grid;gap:12px;align-content:start}
 .run-inputs .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#ws-data{font-variant-numeric:tabular-nums;min-height:220px;font-size:14px}
+#ws-data{font-variant-numeric:tabular-nums;min-height:220px;font-size:18px}
 .run-out{margin-top:14px}
 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
 .result{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-width:0}
@@ -310,7 +312,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .budget .legend .sw.b-s{background:var(--heat);border-radius:3px}
 .budget .legend .sw.b-w{background:var(--cool);border-radius:3px}
 .budget .legend .sw.b-a{background:var(--accent);border-radius:3px}
-.copy-fallback{width:100%;min-height:160px;margin-top:10px;font-size:13px}
+.copy-fallback{width:100%;min-height:160px;margin-top:10px;font-size:17px}
 
 /* Questions */
 .qlist{display:grid;gap:14px}
