@@ -89,6 +89,7 @@ main{min-width:0;padding-block:24px 80px}
 
 /* Sections */
 section.part{padding-top:40px;scroll-margin-top:16px}
+h3[id]{scroll-margin-top:16px}
 section.part + section.part{border-top:1px solid var(--line);margin-top:48px}
 .sec-head{display:grid;gap:4px;margin-bottom:22px}
 .eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:600}
@@ -359,7 +360,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-si
   .run-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:900px){
-  section.part,[id^="ref-"]{scroll-margin-top:72px}
+  section.part,[id^="ref-"],h3[id]{scroll-margin-top:72px}
   .masthead .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:28px}
   .shell{grid-template-columns:minmax(0,1fr);gap:0}
   .toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px;margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -906,9 +907,15 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-si
   <header class="sec-head">
     <p class="eyebrow">Part E</p>
     <h2>Post-lab questions</h2>
-    <p>Answer using your own data from the worksheet. The shaded boxes update with your current worksheet values, so you can check the numbers you quote.</p>
+    <p>Two sets of questions. E1–E8 use your own data from the worksheet: the shaded boxes update with your current worksheet values, so you can check the numbers you quote. The five discussion questions (50 points) ask you to apply what you measured to new situations.</p>
   </header>
+  <h3><span class="n">E1–E8</span>Calculations from your data</h3>
   <div class="qlist" id="postlab-list"></div>
+  <h3 id="discussion"><span class="n">Q1–Q5</span>Discussion questions (50 points)</h3>
+  <div class="prose" style="margin-bottom:14px">
+    <p>Answer each question in full sentences and show every calculation with units. Write balanced equations where they are asked for, and give the source of any value you look up.</p>
+  </div>
+  <div class="qlist" id="discussion-list"></div>
 </section>
 
 <!-- ============================ REVIEW ============================ -->
@@ -1519,6 +1526,8 @@ function renderLive(A){
   set('ccal', A.Cs.length ? 'C<sub>cal</sub> by run: <b>' + A.runs.filter(r => r.kind === 'cal').map(r => isFinite(r.C) ? fmt(r.C/1000,4) : '—').join(', ') + '</b> kJ K⁻¹; mean <b>' + fmt(A.Cmean/1000,4) + '</b>' + (isFinite(A.Csd) ? ', s = <b>' + fmt(A.Csd,1) + ' J K⁻¹</b>, spread ' + fmt(A.Csd/A.Cmean*100,2) + ' %' : '') + tag : 'No complete calibration run yet.');
   set('sample', isFinite(A.Hm) ? 'Δu<sub>c</sub> = <b>' + fmt(A.duMean/1000,3) + ' kJ g⁻¹</b>; ΔU<sub>c,m</sub> = <b>' + fmt(A.Um,1) + '</b>; ΔH<sub>c,m</sub> = <b>' + fmt(A.Hm,1) + ' kJ mol⁻¹</b>' + (isFinite(A.diff) ? '; ' + fmtS(A.diff,2) + ' % from ' + fmt(A.lit,1) : '') + tag : 'No complete sample run yet.');
   set('dfh', isFinite(A.Hf) ? 'ΔH°<sub>f</sub> = <b>' + fmtS(A.Hf,1) + ' kJ mol⁻¹</b> (from ΔH<sub>c,m</sub> = ' + fmt(A.Hm,1) + ')' + tag : 'Needs a complete sample result.');
+  const calRuns = A.runs.filter(r => r.kind === 'cal' && !r.res.error && isFinite(r.C));
+  set('bath', calRuns.length ? 'Benzoic acid runs: corrected Δ<i>T</i> = <b>' + calRuns.map(r => fmt(r.res.dT,4)).join(', ') + ' K</b>; mean <i>C</i><sub>cal</sub> = <b>' + fmt(A.Cmean/1000,4) + ' kJ K⁻¹</b>, with 2000.0 g of water in the bucket' + tag : 'No complete calibration run yet.');
   set('budget', A.budget ? 'Fuse wire <b>' + fmt(A.budget.w,2) + ' %</b>, nitric acid <b>' + fmt(A.budget.a,2) + ' %</b> of C<sub>cal</sub>ΔT' + (isFinite(A.duSd) && isFinite(A.duMean) ? '; run-to-run spread of Δu<sub>c</sub> = ' + fmt(Math.abs(A.duSd/A.duMean)*100,2) + ' %' : '') + tag : 'Needs a complete sample run.');
   const sr = A.runs.filter(r => isFinite(r.du));
   if(sr.length && isFinite(A.Cmean)){
@@ -1587,6 +1596,26 @@ const POSTLAB = [
    g:'<p>Washburn corrections<a class="cite" href="#ref-7">7</a> convert the bomb process to the standard reaction. They account for the non-ideality of the compressed gases, the energy of dissolving CO<sub>2</sub> in the bomb water and of removing it again, and the vaporization of water into the bomb gas. For C, H, O compounds the total is typically of order 0.01–0.1 %, usually smaller than the uncertainty of a teaching-lab measurement.</p>'}
 ];
 
+// Discussion questions: the course's graded post-lab discussion questions (50 points). The question text is the
+// course handout's; g lists what a complete answer includes, without the answers themselves.
+const DISCUSSION = [
+  {pts:7, t:'Work at constant pressure',
+   q:'How much work (in Joules) could be done under isobaric conditions as a result of the combustion of one mole of, (a) benzoic acid and (b) naphthalene? (Assume irreversibility.)',
+   g:'<p>A balanced combustion equation for each compound at 298.15 K, with water as a liquid, and the change in moles of gas, Δ<i>n</i><sub>g</sub>. Pre-lab question D2 does this for naphthalene.</p><p>The work for an irreversible change against a constant external pressure, <i>w</i> = −<i>p</i><sub>ext</sub>Δ<i>V</i>. Only the gases change volume appreciably, and for ideal gases <i>p</i>Δ<i>V</i> = Δ<i>n</i><sub>g</sub><i>RT</i>.</p><p>A value in joules for each compound, with the sign convention you use (work done on the system or by it) and what the sign means: does the gas expand or contract, and which side does work on the other?</p><p>The link to eq. 6, Δ<i>H</i><sub>c</sub> − Δ<i>U</i><sub>c</sub> = Δ<i>n</i><sub>g</sub><i>RT</i>, and how much work is done inside the rigid bomb.</p>'},
+  {pts:10, t:'Bomb calorimeter and car engine',
+   q:'Compare the bomb calorimeter with the combustion chamber in a car engine. Describe differences in how the energy evolved from combustion is utilized in these two circumstances.',
+   g:'<p>The first law, Δ<i>U</i> = <i>q</i> + <i>w</i>, applied to each, with the value or sign of <i>w</i> in each case.</p><p>Where the energy released by combustion ends up in each, and how much of it can do useful work.</p><p>The conditions that differ: a rigid sealed vessel or a moving piston; pure O<sub>2</sub> at about 30 atm or air; products that cool to room temperature or leave hot, with water as vapor.</p><p>Why each is built the way it is: one is designed to measure energy, the other to turn it into work.</p>'},
+  {pts:16, t:'Resonance energy of naphthalene',
+   q:'Propose an experiment for determining the resonance stabilization of naphthalene. What compounds would you need to combust to conduct a similar analysis as done for benzene? Write balanced chemical equations for combustion and show/explain how these measurements would provide energy of combustion that should be compared to that of naphthalene to isolate the resonance stabilization energy. How should the resonance stabilization energy of naphthalene compare to that of benzene?',
+   g:'<p>The hypothetical molecule you compare naphthalene with: one Kekulé structure, with its numbers of C=C, C–C and C–H bonds.</p><p>The compounds you would burn (or take from the literature) and what each one contributes. Recall how the benzene analysis built cyclohexatriene from compounds whose double bonds cannot interact.</p><p>A balanced combustion equation for every compound, and the Hess\'s-law combination that gives Δ<i>H</i><sub>c</sub> of the hypothetical molecule. Check that the formulas in your combination add up to C<sub>10</sub>H<sub>8</sub>.</p><p>The correction of every value to the gas phase. Naphthalene is a solid, so it needs the enthalpy of sublimation rather than of vaporization.</p><p>The expression for the resonance energy and its sign, and a reasoned comparison with benzene: in total, and per ring or per π electron.</p>'},
+  {pts:7, t:'Too little oxygen',
+   q:'Suppose there is insufficient oxygen in the bomb. How would this change the chemistry of combustion? Write an appropriate chemical equation. For naphthalene, how would this affect the quantity of energy released per gram reactant? [Hint: incomplete combustion can create a potential health risk].',
+   g:'<p>What forms instead of CO<sub>2</sub> when oxygen runs short, and a balanced equation for the incomplete combustion of naphthalene.</p><p>Whether the energy released per gram goes up or down, and roughly by how much. Hess\'s law gives the size: compare your equation with complete combustion, using Δ<i>H</i>°<sub>f</sub> of CO(g) and CO<sub>2</sub>(g).</p><p>How this would bias your measured Δ<i>u</i><sub>c</sub>, and what you would see in the bomb afterwards (compare question E7).</p><p>The health risk named in the hint, and where it arises outside the lab.</p>'},
+  {pts:10, t:'A linseed-oil bath', live:'bath',
+   q:'Imagine that instead of using a water bath you used an equal mass of linseed oil – what is the property of the bath liquid that determines the temperature rise you measure with combustion in the bomb? Predict the temperature rise you would expect for combustion of your benzoic acid standard using a linseed oil bath? Which of these two liquids would allow you to more accurately determine the enthalpy of combustion and why?',
+   g:'<p>The property of the bath liquid that sets Δ<i>T</i>, and where it enters the energy balance (eq. 2).</p><p>A predicted Δ<i>T</i> for your own benzoic acid run (shaded box), with the value you used for linseed oil and its source. Say whether you included the heat capacity of the bomb, bucket and stirrer, which does not change when the liquid does.</p><p>A judgement of which liquid gives the more accurate result, with reasons. Consider the size of Δ<i>T</i> compared with the thermometer\'s resolution, and practical points: how well the liquid\'s heat capacity is known and whether it stays constant, stirring, and heat exchange with the jacket.</p>'}
+];
+
 const REVIEW = [
   {q:'In a bomb calorimeter the combustion takes place at constant', o:['pressure','volume','temperature','enthalpy'], a:1, ex:'The bomb is rigid and sealed, so the measured heat is <i>q</i><sub>V</sub> = Δ<i>U</i><sub>c</sub>.'},
   {q:'The calorimeter constant <i>C</i><sub>cal</sub> is determined by', o:['adding the specific heats of the steel and the water','burning a standard of certified energy, such as benzoic acid, under identical conditions','measuring the electrical energy delivered by the ignition unit','dividing the water mass by Δ<i>T</i>'], a:1, ex:'A certified standard calibrates the whole assembly as it is actually used (eq. 3).'},
@@ -1653,6 +1682,18 @@ function showMcq(card, q, j){
     const id = 'post-' + i, card = document.createElement('div'); card.className = 'q';
     const live = q.live ? '<div class="live"><span class="lt">From your worksheet</span><span data-live="' + q.live + '"></span></div>' : '';
     card.innerHTML = '<div class="q-head"><span class="q-no">E' + (i+1) + '</span><div><div class="q-text" id="' + id + '-q">' + q.q + '</div><div class="q-body">' + live + '<textarea id="' + id + '-ta" rows="5" aria-labelledby="' + id + '-q" placeholder="Type your answer"></textarea><details><summary>What a complete answer includes</summary><div class="sol">' + solHTML(q.g) + '</div></details></div></div></div>';
+    box.appendChild(card);
+    const ta = $('#' + id + '-ta'); ta.value = typeof ANS[id] === 'string' ? ANS[id] : ''; ta.addEventListener('input', () => { ANS[id] = ta.value; saveAns(); });
+  });
+})();
+
+/* Discussion questions */
+(function(){
+  const box = $('#discussion-list');
+  DISCUSSION.forEach((q,i) => {
+    const id = 'disc-' + i, card = document.createElement('div'); card.className = 'q';
+    const live = q.live ? '<div class="live"><span class="lt">From your worksheet</span><span data-live="' + q.live + '"></span></div>' : '';
+    card.innerHTML = '<div class="q-head"><span class="q-no">Q' + (i+1) + '</span><div><div class="q-text" id="' + id + '-q"><b>(' + q.pts + ' points)</b> ' + q.q + '</div><div class="q-body">' + live + '<textarea id="' + id + '-ta" rows="6" aria-labelledby="' + id + '-q" placeholder="Type your answer"></textarea><details><summary>What a complete answer includes</summary><div class="sol">' + solHTML(q.g) + '</div></details></div></div></div>';
     box.appendChild(card);
     const ta = $('#' + id + '-ta'); ta.value = typeof ANS[id] === 'string' ? ANS[id] : ''; ta.addEventListener('input', () => { ANS[id] = ta.value; saveAns(); });
   });
