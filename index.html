@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bomb Calorimetry Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
 /* Layout: sticky contents rail on the left, one reading column with full-width figures; the rail becomes a top strip on phones */
 :root{
@@ -13,7 +16,7 @@
   --heat:#c24f19; --heat-soft:#fbe5d8; --cool:#2b62a6;
   --good:#21703a; --good-soft:#ddf0e2; --bad:#ad271e; --bad-soft:#f8dfdc; --warn:#865800; --warn-soft:#faefd2;
   --steel:#b9c4cc; --steel-edge:#6c7c88; --water:#cde4f2; --gas:#f4f8fb; --jacket:#dde4e9; --pellet:#efe9da; --transfer:#a32a8f;
-  --font:"Segoe UI","Segoe UI Variable Text","Segoe UI Web (West European)",system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --font:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
   --radius:10px;
 }
 @media (prefers-color-scheme: dark){
@@ -392,10 +395,10 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-si
       <div class="objectives">
         <h2>By the end of this lab you should be able to</h2>
         <ul>
-          <li>Explain why a bomb calorimeter measures Δ<sub>c</sub><i>U</i>, and convert it to Δ<sub>c</sub><i>H</i>.</li>
+          <li>Explain why a bomb calorimeter measures Δ<i>U</i><sub>c</sub>, and convert it to Δ<i>H</i><sub>c</sub>.</li>
           <li>Determine the heat capacity of a calorimeter with a certified benzoic acid standard.</li>
           <li>Correct a temperature–time record for heat exchange using drift extrapolation.</li>
-          <li>Apply fuse-wire and nitric-acid corrections, and use Hess's law to obtain Δ<sub>f</sub><i>H</i>°.</li>
+          <li>Apply fuse-wire and nitric-acid corrections, and use Hess's law to obtain Δ<i>H</i>°<sub>f</sub>.</li>
         </ul>
       </div>
     </div>
@@ -403,8 +406,8 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-si
       <h2>The experiment in three steps</h2>
       <ol>
         <li><div><b>Calibrate</b><span>Burn benzoic acid of known energy to find the calorimeter constant.</span><span class="mini-eq"><i>C</i><sub>cal</sub> = <i>q</i><sub>released</sub> / Δ<i>T</i></span></div></li>
-        <li><div><b>Measure</b><span>Burn your sample under identical conditions and record Δ<i>T</i>.</span><span class="mini-eq"><i>C</i><sub>cal</sub> Δ<i>T</i> = −<i>q</i><sub>V</sub> = −Δ<sub>c</sub><i>U</i></span></div></li>
-        <li><div><b>Convert</b><span>Correct for gas moles and apply Hess's law.</span><span class="mini-eq">Δ<sub>c</sub><i>H</i> = Δ<sub>c</sub><i>U</i> + Δ<i>n</i><sub>g</sub><i>RT</i></span></div></li>
+        <li><div><b>Measure</b><span>Burn your sample under identical conditions and record Δ<i>T</i>.</span><span class="mini-eq"><i>C</i><sub>cal</sub> Δ<i>T</i> = −<i>q</i><sub>V</sub> = −Δ<i>U</i><sub>c</sub></span></div></li>
+        <li><div><b>Convert</b><span>Correct for gas moles and apply Hess's law.</span><span class="mini-eq">Δ<i>H</i><sub>c</sub> = Δ<i>U</i><sub>c</sub> + Δ<i>n</i><sub>g</sub><i>RT</i></span></div></li>
       </ol>
     </aside>
   </div>
@@ -461,7 +464,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-si
       <text x="44" y="86" class="lbl-s">bomb steel + 2000 g water + bucket + stirrer + probe</text>
       <rect x="52" y="104" width="176" height="104" rx="22" class="bomb-zone"/>
       <text x="140" y="138" text-anchor="middle" class="lbl">Sample + O₂</text>
-      <text x="140" y="160" text-anchor="middle" class="lbl-s">combustion, ΔcU &lt; 0</text>
+      <text x="140" y="160" text-anchor="middle" class="lbl-s">combustion, ΔU<tspan dy="3" font-size="75%">c</tspan><tspan dy="-3"> &lt; 0</tspan></text>
       <text x="140" y="180" text-anchor="middle" class="lbl-s">+ fuse wire, HNO₃</text>
       <path d="M232 156 H352" class="arrow-heat" marker-end="url(#ef-arh)"/>
       <text x="292" y="146" text-anchor="middle" class="heat-t" font-size="13">heat released</text>
@@ -480,32 +483,32 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-si
   <div class="prose">
     <p>The bomb, the bucket of water, the stirrer and the temperature probe together form the <em>calorimeter</em>. Its effective heat capacity <i>C</i><sub>cal</sub> is the energy needed to raise the whole assembly by 1 K; for a standard plain-jacket instrument with 2000 g of water it is close to 10.1 kJ K<sup>−1</sup>.<a class="cite" href="#ref-1">1</a> Treating the calorimeter and its contents as isolated, all the energy released inside appears as a temperature rise:</p>
   </div>
-  <div class="eq" style="margin-top:14px"><span class="body"><i>C</i><sub>cal</sub> Δ<i>T</i> = −<i>m</i> Δ<sub>c</sub><i>u</i> + <i>e</i><sub>wire</sub> + <i>e</i><sub>acid</sub></span><span class="tag">(2)</span></div>
+  <div class="eq" style="margin-top:14px"><span class="body"><i>C</i><sub>cal</sub> Δ<i>T</i> = −<i>m</i> Δ<i>u</i><sub>c</sub> + <i>E</i><sub>wire</sub> + <i>E</i><sub>acid</sub></span><span class="tag">(2)</span></div>
   <div class="prose" style="margin-top:14px">
-    <p>Here <i>m</i> is the sample mass and Δ<sub>c</sub><i>u</i> the specific energy of combustion (J g<sup>−1</sup>, negative). Two small energy sources that are not from the sample must be included:<a class="cite" href="#ref-1">1</a><span class="cite">,</span><a class="cite" href="#ref-2">2</a></p>
+    <p>Here <i>m</i> is the sample mass and Δ<i>u</i><sub>c</sub> the specific energy of combustion (J g<sup>−1</sup>, negative). Two small energy sources that are not from the sample must be included:<a class="cite" href="#ref-1">1</a><span class="cite">,</span><a class="cite" href="#ref-2">2</a></p>
     <ul>
-      <li><b>Fuse wire,</b> <i>e</i><sub>wire</sub>. The Ni–Cr ignition wire partly burns. For Parr 45C10 wire, use 9.6 J per cm burned (2.3 cal cm<sup>−1</sup>).</li>
-      <li><b>Nitric acid,</b> <i>e</i><sub>acid</sub>. N<sub>2</sub> left from the air in the bomb is partly oxidized to HNO<sub>3</sub>, which releases energy. Titrating the bomb washings with 0.0709 N Na<sub>2</sub>CO<sub>3</sub> gives 4.184 J (1 cal) per mL of titrant.</li>
+      <li><b>Fuse wire,</b> <i>E</i><sub>wire</sub>. The Ni–Cr ignition wire partly burns. For Parr 45C10 wire, use 9.6 J per cm burned (2.3 cal cm<sup>−1</sup>).</li>
+      <li><b>Nitric acid,</b> <i>E</i><sub>acid</sub>. N<sub>2</sub> left from the air in the bomb is partly oxidized to HNO<sub>3</sub>, which releases energy. Titrating the bomb washings with 0.0709 N Na<sub>2</sub>CO<sub>3</sub> gives 4.184 J (1 cal) per mL of titrant.</li>
     </ul>
-    <p><i>C</i><sub>cal</sub> cannot be calculated reliably from the masses and specific heats of the parts, so it is measured by burning a primary standard. Benzoic acid is used because it is non-hygroscopic, burns cleanly and is certified: NIST SRM 39j has Δ<sub>c</sub><i>u</i> = −26.434 kJ g<sup>−1</sup> under bomb conditions.<a class="cite" href="#ref-5">5</a></p>
+    <p><i>C</i><sub>cal</sub> cannot be calculated reliably from the masses and specific heats of the parts, so it is measured by burning a primary standard. Benzoic acid is used because it is non-hygroscopic, burns cleanly and is certified: NIST SRM 39j has Δ<i>u</i><sub>c</sub> = −26.434 kJ g<sup>−1</sup> under bomb conditions.<a class="cite" href="#ref-5">5</a></p>
   </div>
-  <div class="eq" style="margin-top:14px"><span class="body"><i>C</i><sub>cal</sub> = <span class="frac"><span><i>m</i><sub>BA</sub>(26 434 J g<sup>−1</sup>) + <i>e</i><sub>wire</sub> + <i>e</i><sub>acid</sub></span><span>Δ<i>T</i></span></span></span><span class="tag">(3)</span></div>
+  <div class="eq" style="margin-top:14px"><span class="body"><i>C</i><sub>cal</sub> = <span class="frac"><span><i>m</i><sub>BA</sub>(26 434 J g<sup>−1</sup>) + <i>E</i><sub>wire</sub> + <i>E</i><sub>acid</sub></span><span>Δ<i>T</i></span></span></span><span class="tag">(3)</span></div>
   <div class="prose" style="margin-top:14px"><p>With <i>C</i><sub>cal</sub> known, the same balance solved for an unknown sample gives its specific and molar energy of combustion:</p></div>
-  <div class="eq" style="margin-top:14px"><span class="body">Δ<sub>c</sub><i>u</i> = − <span class="frac"><span><i>C</i><sub>cal</sub> Δ<i>T</i> − <i>e</i><sub>wire</sub> − <i>e</i><sub>acid</sub></span><span><i>m</i></span></span></span><span class="tag">(4)</span></div>
-  <div class="eq" style="margin-top:10px"><span class="body">Δ<sub>c</sub><i>U</i><sub>m</sub> = <i>M</i> · Δ<sub>c</sub><i>u</i></span><span class="tag">(5)</span></div>
+  <div class="eq" style="margin-top:14px"><span class="body">Δ<i>u</i><sub>c</sub> = − <span class="frac"><span><i>C</i><sub>cal</sub> Δ<i>T</i> − <i>E</i><sub>wire</sub> − <i>E</i><sub>acid</sub></span><span><i>m</i></span></span></span><span class="tag">(4)</span></div>
+  <div class="eq" style="margin-top:10px"><span class="body">Δ<i>U</i><sub>c,m</sub> = <i>M</i> · Δ<i>u</i><sub>c</sub></span><span class="tag">(5)</span></div>
 
   <h3><span class="n">A.3</span>From internal energy to enthalpy</h3>
   <div class="prose">
     <p>Thermochemical tables report enthalpies. Since <i>H</i> = <i>U</i> + <i>pV</i>, the two differ by Δ(<i>pV</i>) for the reaction. The volumes of solids and liquids are negligible, and gases behave nearly ideally, so only the change in the number of moles of gas, Δ<i>n</i><sub>g</sub>, matters.<a class="cite" href="#ref-4">4</a> Water is counted as a liquid, because the bomb atmosphere is saturated with water vapor before firing.</p>
   </div>
-  <div class="eq" style="margin-top:14px"><span class="body">Δ<sub>c</sub><i>H</i> = Δ<sub>c</sub><i>U</i> + Δ<i>n</i><sub>g</sub><i>RT</i></span><span class="tag">(6)</span></div>
+  <div class="eq" style="margin-top:14px"><span class="body">Δ<i>H</i><sub>c</sub> = Δ<i>U</i><sub>c</sub> + Δ<i>n</i><sub>g</sub><i>RT</i></span><span class="tag">(6)</span></div>
 
   <div class="panel" style="margin-top:18px" id="calc">
     <div class="panel-title"><h4>Combustion equation and Δ<i>n</i><sub>g</sub> calculator</h4><span class="tag-int">Interactive</span></div>
     <div class="row" role="group" aria-label="Example compounds" id="calc-chips"></div>
     <div class="controls" style="margin-top:12px;margin-bottom:0">
-      <div class="field"><label for="calc-formula">Molecular formula (C, H, O, N)</label><input type="text" id="calc-formula" value="C7H6O2" autocomplete="off" spellcheck="false"></div>
-      <div class="field"><label for="calc-lit">Literature Δ<sub>c</sub><i>H</i>° (kJ mol⁻¹, optional)</label><input type="text" id="calc-lit" value="-3228" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="calc-formula">Molecular formula (C, H, O, N)</label><input type="text" id="calc-formula" value="C₇H₆O₂" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="calc-lit">Literature Δ<i>H</i>°<sub>c</sub> (kJ mol⁻¹, optional)</label><input type="text" id="calc-lit" value="-3228" inputmode="decimal" autocomplete="off"></div>
     </div>
     <div class="calc-out" id="calc-out"></div>
   </div>
@@ -531,20 +534,20 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-si
       <line x1="140" y1="270" x2="560" y2="270" class="level"/>
       <text x="350" y="294" text-anchor="middle" class="lbl-s">10 CO₂(g) + 4 H₂O(l)</text>
       <path d="M292 108 L356 68" class="arrow" marker-end="url(#hc-ar)" style="stroke:var(--accent)"/>
-      <text x="300" y="80" class="acc-t" font-size="13" text-anchor="end">ΔfH° = +81.6</text>
+      <text x="300" y="80" class="acc-t" font-size="13" text-anchor="end">ΔH°<tspan dy="3" font-size="75%">f</tspan><tspan dy="-3"> = +81.6</tspan></text>
       <path d="M500 68 V264" class="arrow-heat" marker-end="url(#hc-arh)"/>
-      <text x="510" y="160" class="heat-t" font-size="13">ΔcH°</text>
+      <text x="510" y="160" class="heat-t" font-size="13">ΔH°<tspan dy="3" font-size="75%">c</tspan></text>
       <text x="510" y="178" class="lbl-s">−5160 kJ mol⁻¹</text>
       <text x="510" y="194" class="lbl-s">(bomb calorimetry)</text>
       <path d="M180 114 V264" class="arrow" marker-end="url(#hc-ar)"/>
-      <text x="192" y="170" class="lbl-s">10 ΔfH°(CO₂) + 4 ΔfH°(H₂O)</text>
+      <text x="192" y="170" class="lbl-s">10 ΔH°<tspan dy="3" font-size="75%">f</tspan><tspan dy="-3">(CO₂) + 4 ΔH°</tspan><tspan dy="3" font-size="75%">f</tspan><tspan dy="-3">(H₂O)</tspan></text>
       <text x="192" y="188" class="lbl-s">= −5078.4 kJ mol⁻¹</text>
     </svg>
     </div>
-    <figcaption>Figure 2. Hess's law cycle for naphthalene (values in kJ mol<sup>−1</sup>; the vertical axis is schematic, not to scale). Δ<sub>f</sub><i>H</i>° = −5078.4 − (−5160) = +81.6 kJ mol<sup>−1</sup>, within the NIST WebBook value of 77 ± 10 kJ mol<sup>−1</sup>.<a class="cite" href="#ref-6">6</a></figcaption>
+    <figcaption>Figure 2. Hess's law cycle for naphthalene (values in kJ mol<sup>−1</sup>; the vertical axis is schematic, not to scale). Δ<i>H</i>°<sub>f</sub> = −5078.4 − (−5160) = +81.6 kJ mol<sup>−1</sup>, within the NIST WebBook value of 77 ± 10 kJ mol<sup>−1</sup>.<a class="cite" href="#ref-6">6</a></figcaption>
   </figure>
-  <div class="eq"><span class="body">Δ<sub>f</sub><i>H</i>°(C<sub><i>a</i></sub>H<sub><i>b</i></sub>O<sub><i>c</i></sub>) = <i>a</i> Δ<sub>f</sub><i>H</i>°(CO<sub>2</sub>, g) + <span class="frac"><span><i>b</i></span><span>2</span></span> Δ<sub>f</sub><i>H</i>°(H<sub>2</sub>O, l) − Δ<sub>c</sub><i>H</i>°</span><span class="tag">(7)</span></div>
-  <div class="prose" style="margin-top:14px"><p>Δ<sub>f</sub><i>H</i>° is a small difference between two large numbers. An error of 0.1 % in Δ<sub>c</sub><i>H</i> (about 5 kJ mol<sup>−1</sup> for naphthalene) becomes an error of several percent in Δ<sub>f</sub><i>H</i>°.</p></div>
+  <div class="eq"><span class="body">Δ<i>H</i>°<sub>f</sub>(C<sub><i>a</i></sub>H<sub><i>b</i></sub>O<sub><i>c</i></sub>) = <i>a</i> Δ<i>H</i>°<sub>f</sub>(CO<sub>2</sub>, g) + <span class="frac"><span><i>b</i></span><span>2</span></span> Δ<i>H</i>°<sub>f</sub>(H<sub>2</sub>O, l) − Δ<i>H</i>°<sub>c</sub></span><span class="tag">(7)</span></div>
+  <div class="prose" style="margin-top:14px"><p>Δ<i>H</i>°<sub>f</sub> is a small difference between two large numbers. An error of 0.1 % in Δ<i>H</i><sub>c</sub> (about 5 kJ mol<sup>−1</sup> for naphthalene) becomes an error of several percent in Δ<i>H</i>°<sub>f</sub>.</p></div>
 
   <h3><span class="n">A.5</span>Reading the thermogram</h3>
   <div class="prose">
@@ -731,7 +734,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-si
     </svg>
     </div>
     <div class="kv" style="margin-top:14px">
-      <div><div class="k">Heat released, <i>q</i><sub>rel</sub> = −<i>m</i>Δ<sub>c</sub><i>u</i></div><div class="v heat" id="hf-q">—</div></div>
+      <div><div class="k">Heat released, <i>q</i><sub>rel</sub> = −<i>m</i>Δ<i>u</i><sub>c</sub></div><div class="v heat" id="hf-q">—</div></div>
       <div><div class="k">Transferred to water and calorimeter</div><div class="v tr" id="hf-tr">—</div></div>
       <div><div class="k">Water temperature (ΔT)</div><div class="v acc" id="hf-T">—</div></div>
     </div>
@@ -752,8 +755,8 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-si
         <tr><td>Top-loading balance</td><td>±0.1 g, capacity ≥ 3 kg</td><td>2000.0 g of bucket water, the same in every run</td></tr>
         <tr><td>Pellet press</td><td>Produces pellets about 1 g</td><td>Prevents powder scattering when burned</td></tr>
         <tr><td>Oxygen cylinder and regulator</td><td>Filling connection with gauge, 0–40 atm</td><td>Charges the bomb to 25–30 atm O<sub>2</sub></td></tr>
-        <tr><td>Fuse wire</td><td>Ni–Cr (Parr 45C10), 10.0 cm per run; 9.6 J cm<sup>−1</sup></td><td>Ignition; correction <i>e</i><sub>wire</sub></td></tr>
-        <tr><td>Benzoic acid</td><td>Calorimetric standard, Δ<sub>c</sub><i>u</i> = −26.434 kJ g<sup>−1</sup></td><td>Calibration (runs 1–2)</td></tr>
+        <tr><td>Fuse wire</td><td>Ni–Cr (Parr 45C10), 10.0 cm per run; 9.6 J cm<sup>−1</sup></td><td>Ignition; correction <i>E</i><sub>wire</sub></td></tr>
+        <tr><td>Benzoic acid</td><td>Calorimetric standard, Δ<i>u</i><sub>c</sub> = −26.434 kJ g<sup>−1</sup></td><td>Calibration (runs 1–2)</td></tr>
         <tr><td>Sample</td><td>Naphthalene or an assigned organic solid</td><td>Unknown (runs 3–4)</td></tr>
         <tr><td>Na<sub>2</sub>CO<sub>3</sub> solution</td><td>0.0709 N, with methyl orange indicator</td><td>Titrates HNO<sub>3</sub>; 1 mL ≙ 4.184 J</td></tr>
         <tr><td>Deionized water, 1 mL pipette, wash bottle</td><td>—</td><td>Water in bomb; rinsing the bomb after firing</td></tr>
@@ -838,8 +841,8 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-si
         <select id="ws-preset"><option value="naph">Naphthalene</option><option value="sucrose">Sucrose</option><option value="benzoic">Benzoic acid</option><option value="custom">Other (enter below)</option></select></div>
       <div class="field"><label for="ws-name">Sample name</label><input type="text" id="ws-name" autocomplete="off"></div>
       <div class="field"><label for="ws-formula">Formula</label><input type="text" id="ws-formula" autocomplete="off" spellcheck="false"><span class="hint" id="ws-formula-h"></span></div>
-      <div class="field"><label for="ws-lit">Literature Δ<sub>c</sub><i>H</i>° (kJ mol⁻¹)</label><input type="text" id="ws-lit" inputmode="decimal" autocomplete="off"></div>
-      <div class="field"><label for="ws-baJ">Benzoic acid |Δ<sub>c</sub><i>u</i>| (J g⁻¹)</label><input type="text" inputmode="decimal" autocomplete="off" id="ws-baJ"></div>
+      <div class="field"><label for="ws-lit">Literature Δ<i>H</i>°<sub>c</sub> (kJ mol⁻¹)</label><input type="text" id="ws-lit" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="ws-baJ">Benzoic acid |Δ<i>u</i><sub>c</sub>| (J g⁻¹)</label><input type="text" inputmode="decimal" autocomplete="off" id="ws-baJ"></div>
       <div class="field"><label for="ws-wireJ">Fuse wire energy (J cm⁻¹)</label><input type="text" inputmode="decimal" autocomplete="off" id="ws-wireJ"></div>
       <div class="field"><label for="ws-acidJ">Acid correction (J per mL titrant)</label><input type="text" inputmode="decimal" autocomplete="off" id="ws-acidJ"></div>
       <div class="field"><label for="ws-T">Temperature for Δ<i>n</i><sub>g</sub><i>RT</i> (K)</label><input type="text" inputmode="decimal" autocomplete="off" id="ws-T"></div>
@@ -876,7 +879,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;font-si
   <h3><span class="n">C.3</span>Results</h3>
   <div class="tbl-wrap">
     <table>
-      <thead><tr><th>Run</th><th>Type</th><th class="r"><i>m</i> (g)</th><th class="r">ΔT uncorr. (K)</th><th class="r">ΔT corr. (K)</th><th class="r"><i>e</i><sub>wire</sub> (J)</th><th class="r"><i>e</i><sub>acid</sub> (J)</th><th class="r">Result</th></tr></thead>
+      <thead><tr><th>Run</th><th>Type</th><th class="r"><i>m</i> (g)</th><th class="r">ΔT uncorr. (K)</th><th class="r">ΔT corr. (K)</th><th class="r"><i>E</i><sub>wire</sub> (J)</th><th class="r"><i>E</i><sub>acid</sub> (J)</th><th class="r">Result</th></tr></thead>
       <tbody id="ws-sum"></tbody>
     </table>
   </div>
@@ -954,9 +957,9 @@ const R = 8.314462618;
 const AM = {C:12.011, H:1.008, N:14.007, O:15.999};
 const DFH = {CO2:-393.51, H2O:-285.83};
 const PRESETS = {
-  benzoic:{name:'Benzoic acid', formula:'C7H6O2', litH:-3228},
-  naph:{name:'Naphthalene', formula:'C10H8', litH:-5160},
-  sucrose:{name:'Sucrose', formula:'C12H22O11', litH:-5643.4}
+  benzoic:{name:'Benzoic acid', formula:'C₇H₆O₂', litH:-3228},
+  naph:{name:'Naphthalene', formula:'C₁₀H₈', litH:-5160},
+  sucrose:{name:'Sucrose', formula:'C₁₂H₂₂O₁₁', litH:-5643.4}
 };
 const store = {
   get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } },
@@ -968,16 +971,19 @@ function num(s){ if(s==null) return NaN; const t = String(s).trim().replace(/−
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 /* ---------- formula & combustion ---------- */
+// Formulas are shown with subscript digits (C₁₀H₈); typing plain digits (C10H8) works too.
+function asciiDigits(str){ return String(str||'').replace(/[₀-₉]/g, d => String.fromCharCode(d.charCodeAt(0) - 8272)); }
+function subDigits(str){ return String(str||'').replace(/[0-9]/g, d => '₀₁₂₃₄₅₆₇₈₉'[+d]); }
 function parseFormula(str){
-  const s = String(str||'').replace(/\s+/g,'');
-  if(!s) return {error:'Enter a formula such as C10H8.'};
+  const s = asciiDigits(str).replace(/\s+/g,'');
+  if(!s) return {error:'Enter a formula such as C₁₀H₈.'};
   const re = /([A-Z][a-z]?)(\d*)/g; let m, consumed = '';
   const c = {C:0,H:0,N:0,O:0};
   while((m = re.exec(s))){
     if(!(m[1] in AM)) return {error: m[1] + ' is not supported here. Use C, H, N and O only.'};
     c[m[1]] += m[2] ? parseInt(m[2],10) : 1; consumed += m[0];
   }
-  if(consumed !== s) return {error:'Check the formula: write element symbols followed by counts, for example C7H6O2.'};
+  if(consumed !== s) return {error:'Check the formula: write element symbols followed by counts, for example C₇H₆O₂.'};
   if(!c.C) return {error:'The compound must contain carbon.'};
   const o2 = c.C + c.H/4 - c.O/2;
   if(o2 <= 0) return {error:'This formula needs no oxygen to burn; check it.'};
@@ -1127,16 +1133,16 @@ function plotThermo(svg, res, id){
     let h = '<div class="calc-eq">' + equationHTML(p) + '</div><div class="kv">' +
       '<div><div class="k">Molar mass</div><div class="v">' + fmt(p.M,2) + ' g mol⁻¹</div></div>' +
       '<div><div class="k">Δn<sub>g</sub> = n(gas, products) − n(gas, reactants)</div><div class="v acc">' + fmtS(p.dn,2) + ' mol</div></div>' +
-      '<div><div class="k">Δ<sub>c</sub>H − Δ<sub>c</sub>U = Δn<sub>g</sub>RT at 298.15 K</div><div class="v">' + fmtS(corr,3) + ' kJ mol⁻¹</div></div>';
+      '<div><div class="k">ΔH<sub>c</sub> − ΔU<sub>c</sub> = Δn<sub>g</sub>RT at 298.15 K</div><div class="v">' + fmtS(corr,3) + ' kJ mol⁻¹</div></div>';
     if(isFinite(lit)){
       const U = lit - corr;
-      h += '<div><div class="k">Expected Δ<sub>c</sub>U from literature Δ<sub>c</sub>H°</div><div class="v">' + fmt(U,1) + ' kJ mol⁻¹</div></div>' +
-           '<div><div class="k">Expected Δ<sub>c</sub>u (what the bomb measures)</div><div class="v heat">' + fmt(U/p.M,3) + ' kJ g⁻¹</div></div>' +
-           '<div><div class="k">Δ<sub>f</sub>H° by Hess\'s law (eq. 7)</div><div class="v">' + fmtS(p.co2*DFH.CO2 + p.h2o*DFH.H2O - lit,1) + ' kJ mol⁻¹</div></div>';
+      h += '<div><div class="k">Expected ΔU<sub>c</sub> from literature ΔH°<sub>c</sub></div><div class="v">' + fmt(U,1) + ' kJ mol⁻¹</div></div>' +
+           '<div><div class="k">Expected Δu<sub>c</sub> (what the bomb measures)</div><div class="v heat">' + fmt(U/p.M,3) + ' kJ g⁻¹</div></div>' +
+           '<div><div class="k">ΔH°<sub>f</sub> by Hess\'s law (eq. 7)</div><div class="v">' + fmtS(p.co2*DFH.CO2 + p.h2o*DFH.H2O - lit,1) + ' kJ mol⁻¹</div></div>';
     }
     h += '</div>';
-    if(isFinite(lit)) h += '<p class="muted small">Tabulated Δ<sub>c</sub>H° values refer to standard states. A bomb measures under bomb conditions, which differ by the small Washburn correction (about 0.01–0.1 %).</p>';
-    if(isFinite(lit) && fIn.value.replace(/\s+/g,'') === 'C7H6O2') h += '<p class="muted small">This is why the expected Δ<sub>c</sub>u shown for benzoic acid differs slightly from the certified bomb-condition value, −26.434 kJ g⁻¹.</p>';
+    if(isFinite(lit)) h += '<p class="muted small">Tabulated ΔH°<sub>c</sub> values refer to standard states. A bomb measures under bomb conditions, which differ by the small Washburn correction (about 0.01–0.1 %).</p>';
+    if(isFinite(lit) && asciiDigits(fIn.value).replace(/\s+/g,'') === 'C7H6O2') h += '<p class="muted small">This is why the expected Δu<sub>c</sub> shown for benzoic acid differs slightly from the certified bomb-condition value, −26.434 kJ g⁻¹.</p>';
     if(p.c.N) h += '<p class="muted small">Nitrogen is assumed to leave as N<sub>2</sub>(g). In a real bomb a little ends as HNO<sub>3</sub>; that is what the acid correction covers.</p>';
     out.innerHTML = h;
   }
@@ -1178,10 +1184,10 @@ function specificU(key){
 /* ---------- B.1 setup diagram ---------- */
 const PARTS = [
   {n:1, name:'Ignition unit', at:[134,34], box:[[14,22,132,76]], text:'Sends a short pulse of current through the fuse wire. The wire glows and ignites the pellet. Hold the button only until the indicator goes out; the sample burns in well under a second.', spec:'Fire once, at exactly 5.0 min. Record the time.'},
-  {n:2, name:'Oxygen bomb', at:[258,334], box:[[266,226,124,220]], text:'A thick-walled stainless-steel vessel of fixed volume. Because the volume cannot change, the reaction does no pV work, and the heat released equals −ΔcU (eq. 1).', spec:'About 340 mL; rated for the brief pressure peak during combustion.'},
+  {n:2, name:'Oxygen bomb', at:[258,334], box:[[266,226,124,220]], text:'A thick-walled stainless-steel vessel of fixed volume. Because the volume cannot change, the reaction does no pV work, and the heat released equals −ΔU_c (eq. 1).', spec:'About 340 mL; rated for the brief pressure peak during combustion.'},
   {n:3, name:'Bomb head and valves', at:[250,243], box:[[258,203,134,58]], text:'The head carries the inlet check valve for filling with O₂, a release valve for venting after the run, the electrode terminal and an O-ring seal. The screw cap holds it on.', spec:'Hand-tighten only. Vent slowly before opening.'},
   {n:4, name:'Electrodes', at:[300,290], box:[[292,252,68,128]], text:'Two stainless-steel rods carry current from the ignition leads to the fuse wire. One of them also holds the capsule loop.', spec:'Keep the wire ends tight on the electrodes so current flows.'},
-  {n:5, name:'Fuse wire', at:[288,376], box:[[294,341,64,26]], text:'A thin Ni–Cr wire stretched between the electrodes and bent to touch the pellet. Part of it burns, releasing energy that is not from the sample, so the burned length gives the correction e_wire.', spec:'10.0 cm installed; 9.6 J per cm burned (2.3 cal/cm).'},
+  {n:5, name:'Fuse wire', at:[288,376], box:[[294,341,64,26]], text:'A thin Ni–Cr wire stretched between the electrodes and bent to touch the pellet. Part of it burns, releasing energy that is not from the sample, so the burned length gives the correction E_wire.', spec:'10.0 cm installed; 9.6 J per cm burned (2.3 cal/cm).'},
   {n:6, name:'Capsule and pellet', at:[326,400], box:[[308,353,36,34]], text:'The pressed pellet sits in a small stainless-steel cup. Pressing stops loose powder from being blown out of the capsule and left unburned.', spec:'Benzoic acid about 1.0 g; sample 0.7–0.8 g; weighed to ±0.0001 g.'},
   {n:7, name:'Oxygen charge and 1 mL water', at:[326,292], box:[[282,262,86,168]], text:'Excess oxygen ensures fast, complete combustion to CO₂ and H₂O. The 1 mL of water saturates the gas, so the water formed is liquid in its final state, and it dissolves the HNO₃ for titration.', spec:'25–30 atm O₂. Never exceed 30 atm.'},
   {n:8, name:'Bucket and water', at:[245,445], box:[[212,174,266,294]], text:'A known mass of water surrounds the bomb and absorbs the heat. It is the largest part of C_cal (2000 g × 4.18 J g⁻¹ K⁻¹ ≈ 8.4 kJ K⁻¹ of about 10.1 kJ K⁻¹).', spec:'Weigh 2000.0 ± 0.1 g every run so C_cal stays the same.'},
@@ -1207,7 +1213,7 @@ const PARTS = [
     hl.innerHTML = p.box.map(b => '<rect class="hl" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" rx="6"/>').join('');
     for(const g of $$('.badge', bl)) g.classList.toggle('on', +g.dataset.n === n);
     for(const b of $$('button', list)) b.setAttribute('aria-pressed', String(+b.dataset.n === n));
-    det.innerHTML = '<h4><span class="pnum">' + p.n + '</span>' + esc(p.name) + '</h4><p>' + esc(p.text).replace(/e_wire/g,'<i>e</i><sub>wire</sub>').replace(/C_cal/g,'<i>C</i><sub>cal</sub>') + '</p><p class="spec">' + esc(p.spec) + '</p>';
+    det.innerHTML = '<h4><span class="pnum">' + p.n + '</span>' + esc(p.name) + '</h4><p>' + esc(p.text).replace(/E_wire/g,'<i>E</i><sub>wire</sub>').replace(/ΔU_c/g,'Δ<i>U</i><sub>c</sub>').replace(/C_cal/g,'<i>C</i><sub>cal</sub>') + '</p><p class="spec">' + esc(p.spec) + '</p>';
   }
   select(active);
 })();
@@ -1303,7 +1309,7 @@ const EX_RUNS = [
   {mass:0.8023, left:3.1, acid:6.6, T0:23.402, Tj:24.80, seed:41, cf:0.9995}
 ];
 const KINDS = ['cal','cal','sample','sample'];
-function defaultSettings(){ return {preset:'naph', name:'Naphthalene', formula:'C10H8', lit:'-5160', baJ:'26434', wireJ:'9.6', acidJ:'4.184', T:'298.15'}; }
+function defaultSettings(){ return {preset:'naph', name:'Naphthalene', formula:'C₁₀H₈', lit:'-5160', baJ:'26434', wireJ:'9.6', acidJ:'4.184', T:'298.15'}; }
 function exampleState(){
   const du = specificU('naph');
   const runs = EX_RUNS.map((r,i) => {
@@ -1420,25 +1426,25 @@ function renderAll(){
          '<div><div class="k">Post-period drift</div><div class="v">' + fmtS(r.res.f2.m*1000,2) + ' mK min⁻¹</div></div>' +
          '<div><div class="k">t₆₀ (60 % of rise)</div><div class="v">' + fmt(r.res.t60,2) + ' min</div></div>' +
          '<div><div class="k">Corrected ΔT (eq. 8)</div><div class="v acc">' + fmt(r.res.dT,4) + ' K</div></div>' +
-         '<div><div class="k">e<sub>wire</sub> + e<sub>acid</sub></div><div class="v">' + fmt(r.eW,1) + ' + ' + fmt(r.eA,1) + ' J</div></div>';
+         '<div><div class="k">e<sub>wire</sub> + E<sub>acid</sub></div><div class="v">' + fmt(r.eW,1) + ' + ' + fmt(r.eA,1) + ' J</div></div>';
     if(r.kind === 'cal') o += '<div><div class="k">C<sub>cal</sub> (eq. 3)</div><div class="v heat">' + (isFinite(r.C) ? fmt(r.C/1000,4) + ' kJ K⁻¹' : r.missing) + '</div></div>';
-    else o += '<div><div class="k">Δ<sub>c</sub>u (eq. 4)</div><div class="v heat">' + (isFinite(r.du) ? fmt(r.du/1000,3) + ' kJ g⁻¹' : (r.missing || (isFinite(A.Cmean) ? '—' : 'needs a calibration run'))) + '</div></div>';
+    else o += '<div><div class="k">Δu<sub>c</sub> (eq. 4)</div><div class="v heat">' + (isFinite(r.du) ? fmt(r.du/1000,3) + ' kJ g⁻¹' : (r.missing || (isFinite(A.Cmean) ? '—' : 'needs a calibration run'))) + '</div></div>';
   }
   $('#ws-run-out').innerHTML = o;
   // summary table
   $('#ws-sum').innerHTML = A.runs.map(q => {
     const res = q.res.error ? null : q.res;
-    const result = q.kind === 'cal' ? (isFinite(q.C) ? '<i>C</i><sub>cal</sub> = ' + fmt(q.C/1000,4) + ' kJ K⁻¹' : '—') : (isFinite(q.du) ? 'Δ<sub>c</sub><i>u</i> = ' + fmt(q.du/1000,3) + ' kJ g⁻¹' : '—');
+    const result = q.kind === 'cal' ? (isFinite(q.C) ? '<i>C</i><sub>cal</sub> = ' + fmt(q.C/1000,4) + ' kJ K⁻¹' : '—') : (isFinite(q.du) ? 'Δ<i>u</i><sub>c</sub> = ' + fmt(q.du/1000,3) + ' kJ g⁻¹' : '—');
     return '<tr><td>Run ' + (q.i+1) + '</td><td>' + (q.kind === 'cal' ? 'Calibration' : 'Sample') + '</td><td class="r">' + fmt(q.mass,4) + '</td><td class="r">' + (res ? fmt(res.naive,4) : '—') + '</td><td class="r">' + (res ? fmt(res.dT,4) : '—') + '</td><td class="r">' + fmt(q.eW,1) + '</td><td class="r">' + fmt(q.eA,1) + '</td><td class="r">' + result + '</td></tr>';
   }).join('');
   // results cards
   const nm = esc(A.name);
   $('#ws-results').innerHTML =
     '<div class="result"><div class="k">Calorimeter constant, mean</div><div class="v">' + fmt(A.Cmean/1000,4) + ' <span class="u">kJ K⁻¹</span></div><div class="sub">' + (isFinite(A.Csd) ? 's = ' + fmt(A.Csd,1) + ' J K⁻¹ (' + fmt(A.Csd/A.Cmean*100,2) + ' %), n = ' + A.Cs.length : 'n = ' + A.Cs.length) + '</div></div>' +
-    '<div class="result"><div class="k">Δ<sub>c</sub><i>u</i>, ' + nm + '</div><div class="v">' + fmt(A.duMean/1000,3) + ' <span class="u">kJ g⁻¹</span></div><div class="sub">' + (isFinite(A.duSd) ? 's = ' + fmt(A.duSd/1000,3) + ' kJ g⁻¹, n = ' + A.dus.length : 'n = ' + A.dus.length) + '</div></div>' +
-    '<div class="result"><div class="k">Δ<sub>c</sub><i>U</i><sub>m</sub> (eq. 5)</div><div class="v">' + fmt(A.Um,1) + ' <span class="u">kJ mol⁻¹</span></div><div class="sub">M = ' + (A.f.error ? '—' : fmt(A.f.M,3)) + ' g mol⁻¹</div></div>' +
-    '<div class="result key"><div class="k">Δ<sub>c</sub><i>H</i><sub>m</sub> (eq. 6)</div><div class="v">' + fmt(A.Hm,1) + ' <span class="u">kJ mol⁻¹</span></div><div class="sub">' + (!(A.T > 0) ? 'Enter the temperature for Δ<i>n</i><sub>g</sub><i>RT</i> in C.1' : isFinite(A.diff) ? fmtS(A.diff,2) + ' % vs literature ' + fmt(A.lit,1) : isFinite(A.lit) && A.lit !== 0 ? 'Literature value ' + fmt(A.lit,1) : 'Enter a literature value to compare') + '</div></div>' +
-    '<div class="result"><div class="k">Δ<sub>f</sub><i>H</i>° (eq. 7)</div><div class="v">' + fmtS(A.Hf,1) + ' <span class="u">kJ mol⁻¹</span></div><div class="sub">from CO₂(g) and H₂O(l)</div></div>';
+    '<div class="result"><div class="k">Δ<i>u</i><sub>c</sub>, ' + nm + '</div><div class="v">' + fmt(A.duMean/1000,3) + ' <span class="u">kJ g⁻¹</span></div><div class="sub">' + (isFinite(A.duSd) ? 's = ' + fmt(A.duSd/1000,3) + ' kJ g⁻¹, n = ' + A.dus.length : 'n = ' + A.dus.length) + '</div></div>' +
+    '<div class="result"><div class="k">Δ<i>U</i><sub>c,m</sub> (eq. 5)</div><div class="v">' + fmt(A.Um,1) + ' <span class="u">kJ mol⁻¹</span></div><div class="sub">M = ' + (A.f.error ? '—' : fmt(A.f.M,3)) + ' g mol⁻¹</div></div>' +
+    '<div class="result key"><div class="k">Δ<i>H</i><sub>c,m</sub> (eq. 6)</div><div class="v">' + fmt(A.Hm,1) + ' <span class="u">kJ mol⁻¹</span></div><div class="sub">' + (!(A.T > 0) ? 'Enter the temperature for Δ<i>n</i><sub>g</sub><i>RT</i> in C.1' : isFinite(A.diff) ? fmtS(A.diff,2) + ' % vs literature ' + fmt(A.lit,1) : isFinite(A.lit) && A.lit !== 0 ? 'Literature value ' + fmt(A.lit,1) : 'Enter a literature value to compare') + '</div></div>' +
+    '<div class="result"><div class="k">Δ<i>H</i>°<sub>f</sub> (eq. 7)</div><div class="v">' + fmtS(A.Hf,1) + ' <span class="u">kJ mol⁻¹</span></div><div class="sub">from CO₂(g) and H₂O(l)</div></div>';
   // budget
   const b = A.budget, bud = $('#ws-budget');
   if(b){
@@ -1475,15 +1481,15 @@ function resultsText(A){
   const L = [];
   const ex = exampleRuns();
   L.push('Bomb calorimetry results' + (ex.length === 4 ? ' (EXAMPLE DATA)' : ex.length ? ' (runs ' + ex.join(', ') + ' are SIMULATED EXAMPLE DATA)' : ''));
-  L.push('Sample: ' + A.name + ' (' + WS.settings.formula + ')');
+  L.push('Sample: ' + A.name + ' (' + subDigits(WS.settings.formula) + ')');
   A.runs.forEach(q => {
     const res = q.res.error ? null : q.res;
-    L.push('Run ' + (q.i+1) + ' [' + (q.kind === 'cal' ? 'calibration' : 'sample') + ']: m = ' + fmt(q.mass,4) + ' g, dT(corr) = ' + (res ? fmt(res.dT,4) : '-') + ' K, e_wire = ' + fmt(q.eW,1) + ' J, e_acid = ' + fmt(q.eA,1) + ' J, ' + (q.kind === 'cal' ? 'C_cal = ' + fmt(q.C/1000,4) + ' kJ/K' : 'dcu = ' + fmt(q.du/1000,3) + ' kJ/g') + (WS.runs[q.i].ex ? ' [example data]' : ''));
+    L.push('Run ' + (q.i+1) + ' [' + (q.kind === 'cal' ? 'calibration' : 'sample') + ']: m = ' + fmt(q.mass,4) + ' g, dT(corr) = ' + (res ? fmt(res.dT,4) : '-') + ' K, E_wire = ' + fmt(q.eW,1) + ' J, E_acid = ' + fmt(q.eA,1) + ' J, ' + (q.kind === 'cal' ? 'C_cal = ' + fmt(q.C/1000,4) + ' kJ/K' : 'du_c = ' + fmt(q.du/1000,3) + ' kJ/g') + (WS.runs[q.i].ex ? ' [example data]' : ''));
   });
   L.push('Mean C_cal = ' + fmt(A.Cmean/1000,4) + ' kJ/K' + (isFinite(A.Csd) ? ' (s = ' + fmt(A.Csd,1) + ' J/K)' : ''));
-  L.push('Mean dcu = ' + fmt(A.duMean/1000,3) + ' kJ/g');
-  L.push('dcU_m = ' + fmt(A.Um,1) + ' kJ/mol; dcH_m = ' + fmt(A.Hm,1) + ' kJ/mol; dfH = ' + fmtS(A.Hf,1) + ' kJ/mol');
-  if(isFinite(A.diff)) L.push('Difference from literature dcH (' + fmt(A.lit,1) + ' kJ/mol): ' + fmtS(A.diff,2) + ' %');
+  L.push('Mean du_c = ' + fmt(A.duMean/1000,3) + ' kJ/g');
+  L.push('dU_c,m = ' + fmt(A.Um,1) + ' kJ/mol; dH_c,m = ' + fmt(A.Hm,1) + ' kJ/mol; dH°_f = ' + fmtS(A.Hf,1) + ' kJ/mol');
+  if(isFinite(A.diff)) L.push('Difference from literature dH_c (' + fmt(A.lit,1) + ' kJ/mol): ' + fmtS(A.diff,2) + ' %');
   return L.join('\n').replace(/−/g,'-');
 }
 $('#ws-copy').addEventListener('click', () => {
@@ -1500,9 +1506,9 @@ function renderLive(A){
   const exN = exampleRuns().length;
   const tag = exN === 4 ? ' <span class="muted">(example data)</span>' : exN ? ' <span class="muted">(includes example data)</span>' : '';
   set('ccal', A.Cs.length ? 'C<sub>cal</sub> by run: <b>' + A.runs.filter(r => r.kind === 'cal').map(r => isFinite(r.C) ? fmt(r.C/1000,4) : '—').join(', ') + '</b> kJ K⁻¹; mean <b>' + fmt(A.Cmean/1000,4) + '</b>' + (isFinite(A.Csd) ? ', s = <b>' + fmt(A.Csd,1) + ' J K⁻¹</b>, spread ' + fmt(A.Csd/A.Cmean*100,2) + ' %' : '') + tag : 'No complete calibration run yet.');
-  set('sample', isFinite(A.Hm) ? 'Δ<sub>c</sub>u = <b>' + fmt(A.duMean/1000,3) + ' kJ g⁻¹</b>; Δ<sub>c</sub>U<sub>m</sub> = <b>' + fmt(A.Um,1) + '</b>; Δ<sub>c</sub>H<sub>m</sub> = <b>' + fmt(A.Hm,1) + ' kJ mol⁻¹</b>' + (isFinite(A.diff) ? '; ' + fmtS(A.diff,2) + ' % from ' + fmt(A.lit,1) : '') + tag : 'No complete sample run yet.');
-  set('dfh', isFinite(A.Hf) ? 'Δ<sub>f</sub>H° = <b>' + fmtS(A.Hf,1) + ' kJ mol⁻¹</b> (from Δ<sub>c</sub>H<sub>m</sub> = ' + fmt(A.Hm,1) + ')' + tag : 'Needs a complete sample result.');
-  set('budget', A.budget ? 'Fuse wire <b>' + fmt(A.budget.w,2) + ' %</b>, nitric acid <b>' + fmt(A.budget.a,2) + ' %</b> of C<sub>cal</sub>ΔT' + (isFinite(A.duSd) && isFinite(A.duMean) ? '; run-to-run spread of Δ<sub>c</sub>u = ' + fmt(Math.abs(A.duSd/A.duMean)*100,2) + ' %' : '') + tag : 'Needs a complete sample run.');
+  set('sample', isFinite(A.Hm) ? 'Δu<sub>c</sub> = <b>' + fmt(A.duMean/1000,3) + ' kJ g⁻¹</b>; ΔU<sub>c,m</sub> = <b>' + fmt(A.Um,1) + '</b>; ΔH<sub>c,m</sub> = <b>' + fmt(A.Hm,1) + ' kJ mol⁻¹</b>' + (isFinite(A.diff) ? '; ' + fmtS(A.diff,2) + ' % from ' + fmt(A.lit,1) : '') + tag : 'No complete sample run yet.');
+  set('dfh', isFinite(A.Hf) ? 'ΔH°<sub>f</sub> = <b>' + fmtS(A.Hf,1) + ' kJ mol⁻¹</b> (from ΔH<sub>c,m</sub> = ' + fmt(A.Hm,1) + ')' + tag : 'Needs a complete sample result.');
+  set('budget', A.budget ? 'Fuse wire <b>' + fmt(A.budget.w,2) + ' %</b>, nitric acid <b>' + fmt(A.budget.a,2) + ' %</b> of C<sub>cal</sub>ΔT' + (isFinite(A.duSd) && isFinite(A.duMean) ? '; run-to-run spread of Δu<sub>c</sub> = ' + fmt(Math.abs(A.duSd/A.duMean)*100,2) + ' %' : '') + tag : 'Needs a complete sample run.');
   const sr = A.runs.filter(r => isFinite(r.du));
   if(sr.length && isFinite(A.Cmean)){
     const m = sr.reduce((a,r) => a + r.mass, 0)/sr.length, dT = sr.reduce((a,r) => a + r.res.dT, 0)/sr.length;
@@ -1524,18 +1530,18 @@ function saveAns(){ store.set(ANS_KEY, ANS); }
 
 const PRELAB = [
   {type:'mcq', q:'The heat measured in a sealed bomb calorimeter is equal to which quantity for the combustion reaction?',
-   o:['Δ<sub>c</sub><i>H</i>, because the pressure stays constant','Δ<sub>c</sub><i>U</i>, because the volume is fixed and no pressure–volume work is done','Δ<sub>c</sub><i>G</i>, because combustion is spontaneous','<i>T</i>Δ<sub>c</sub><i>S</i>, because the heat flows reversibly'], a:1,
+   o:['Δ<i>H</i><sub>c</sub>, because the pressure stays constant','Δ<i>U</i><sub>c</sub>, because the volume is fixed and no pressure–volume work is done','Δ<i>G</i><sub>c</sub>, because combustion is spontaneous','<i>T</i>Δ<i>S</i><sub>c</sub>, because the heat flows reversibly'], a:1,
    ex:'With rigid walls <i>w</i> = 0, so Δ<i>U</i> = <i>q</i><sub>V</sub> (eq. 1). The enthalpy is obtained afterwards with eq. 6.'},
   {type:'num', q:'Write the balanced combustion equation for naphthalene, C<sub>10</sub>H<sub>8</sub>(s), forming CO<sub>2</sub>(g) and H<sub>2</sub>O(l). What is Δ<i>n</i><sub>g</sub>, the change in moles of gas per mole of naphthalene?', unit:'mol', a:-2, tol:{abs:0.01}, signed:true,
    sol:'C<sub>10</sub>H<sub>8</sub>(s) + 12 O<sub>2</sub>(g) → 10 CO<sub>2</sub>(g) + 4 H<sub>2</sub>O(l). Only gases count: Δ<i>n</i><sub>g</sub> = 10 − 12 = −2 mol.'},
-  {type:'num', q:'Using your answer above, calculate Δ<sub>c</sub><i>H</i> − Δ<sub>c</sub><i>U</i> for naphthalene at 298.15 K.', unit:'kJ mol⁻¹', a:-4.958, tol:{abs:0.02}, signed:true,
+  {type:'num', q:'Using your answer above, calculate Δ<i>H</i><sub>c</sub> − Δ<i>U</i><sub>c</sub> for naphthalene at 298.15 K.', unit:'kJ mol⁻¹', a:-4.958, tol:{abs:0.02}, signed:true,
    sol:'Δ<i>n</i><sub>g</sub><i>RT</i> = (−2)(8.314 J K⁻¹ mol⁻¹)(298.15 K) = −4958 J mol⁻¹ = −4.96 kJ mol⁻¹. The enthalpy of combustion is slightly more negative than the internal energy of combustion.'},
-  {type:'num', q:'A 10.0 cm piece of Ni–Cr fuse wire is installed, and 2.6 cm is recovered unburned after firing. Using 9.6 J cm⁻¹, what is the fuse-wire correction <i>e</i><sub>wire</sub>?', unit:'J', a:71.04, tol:{rel:0.005},
-   sol:'Burned length = 10.0 − 2.6 = 7.4 cm, so <i>e</i><sub>wire</sub> = 7.4 cm × 9.6 J cm⁻¹ = 71 J.'},
-  {type:'num', q:'Calibration: 0.9985 g of benzoic acid (Δ<sub>c</sub><i>u</i> = −26.434 kJ g⁻¹) gives a corrected Δ<i>T</i> of 2.612 K, with <i>e</i><sub>wire</sub> = 72 J and <i>e</i><sub>acid</sub> = 38 J. Calculate <i>C</i><sub>cal</sub>.', unit:'kJ K⁻¹', a:10.147, tol:{rel:0.003},
+  {type:'num', q:'A 10.0 cm piece of Ni–Cr fuse wire is installed, and 2.6 cm is recovered unburned after firing. Using 9.6 J cm⁻¹, what is the fuse-wire correction <i>E</i><sub>wire</sub>?', unit:'J', a:71.04, tol:{rel:0.005},
+   sol:'Burned length = 10.0 − 2.6 = 7.4 cm, so <i>E</i><sub>wire</sub> = 7.4 cm × 9.6 J cm⁻¹ = 71 J.'},
+  {type:'num', q:'Calibration: 0.9985 g of benzoic acid (Δ<i>u</i><sub>c</sub> = −26.434 kJ g⁻¹) gives a corrected Δ<i>T</i> of 2.612 K, with <i>E</i><sub>wire</sub> = 72 J and <i>E</i><sub>acid</sub> = 38 J. Calculate <i>C</i><sub>cal</sub>.', unit:'kJ K⁻¹', a:10.147, tol:{rel:0.003},
    sol:'<i>C</i><sub>cal</sub> = (0.9985 g × 26 434 J g⁻¹ + 72 J + 38 J) / 2.612 K = (26 394 + 110) J / 2.612 K = 10 147 J K⁻¹ = 10.15 kJ K⁻¹.'},
-  {type:'num', q:'With <i>C</i><sub>cal</sub> = 10.15 kJ K⁻¹, a 0.7520 g pellet of naphthalene gives a corrected Δ<i>T</i> of 2.987 K, with <i>e</i><sub>wire</sub> = 75 J and <i>e</i><sub>acid</sub> = 25 J. Calculate the specific energy of combustion Δ<sub>c</sub><i>u</i>.', unit:'kJ g⁻¹', a:-40.18, tol:{rel:0.003}, signed:true,
-   sol:'Δ<sub>c</sub><i>u</i> = −(10 150 J K⁻¹ × 2.987 K − 75 J − 25 J) / 0.7520 g = −(30 318 − 100) J / 0.7520 g = −40 184 J g⁻¹ = −40.18 kJ g⁻¹.'},
+  {type:'num', q:'With <i>C</i><sub>cal</sub> = 10.15 kJ K⁻¹, a 0.7520 g pellet of naphthalene gives a corrected Δ<i>T</i> of 2.987 K, with <i>E</i><sub>wire</sub> = 75 J and <i>E</i><sub>acid</sub> = 25 J. Calculate the specific energy of combustion Δ<i>u</i><sub>c</sub>.', unit:'kJ g⁻¹', a:-40.18, tol:{rel:0.003}, signed:true,
+   sol:'Δ<i>u</i><sub>c</sub> = −(10 150 J K⁻¹ × 2.987 K − 75 J − 25 J) / 0.7520 g = −(30 318 − 100) J / 0.7520 g = −40 184 J g⁻¹ = −40.18 kJ g⁻¹.'},
   {type:'mcq', q:'Why is about 1 mL of water placed in the bomb before it is sealed?',
    o:['To add heat capacity so that the temperature rise is smaller','To cool the fuse wire so that it does not melt before ignition','To saturate the gas with water vapor, so the water formed ends as liquid, and to dissolve the acids formed','To slow the burning of the pellet and stop it scattering'], a:2,
    ex:'The final state must be well defined: H<sub>2</sub>O(l) and dissolved HNO<sub>3</sub>. The water also lets you rinse out and titrate the acid.'},
@@ -1554,31 +1560,31 @@ const PRELAB = [
 const POSTLAB = [
   {q:'Report <i>C</i><sub>cal</sub> for each calibration run, their mean and the standard deviation. How well do the two runs agree, as a percentage of the mean?', live:'ccal',
    g:'<p>Give values to 4–5 significant figures with units. Careful work gives agreement within about 0.1–0.3 %. If the runs differ by more, look for a cause: a water mass different from 2000.0 g, soot, a leak, or a poor post-period fit.</p>'},
-  {q:'Report Δ<sub>c</sub><i>u</i> (kJ g⁻¹), Δ<sub>c</sub><i>U</i><sub>m</sub> and Δ<sub>c</sub><i>H</i><sub>m</sub> (kJ mol⁻¹) for your sample. Compare Δ<sub>c</sub><i>H</i><sub>m</sub> with the literature value and give the percentage difference.', live:'sample',
+  {q:'Report Δ<i>u</i><sub>c</sub> (kJ g⁻¹), Δ<i>U</i><sub>c,m</sub> and Δ<i>H</i><sub>c,m</sub> (kJ mol⁻¹) for your sample. Compare Δ<i>H</i><sub>c,m</sub> with the literature value and give the percentage difference.', live:'sample',
    g:'<p>Show one full calculation chain: eq. 4 → eq. 5 → eq. 6, with the value of Δ<i>n</i><sub>g</sub> you used. State whether the difference from the literature is larger than your estimated uncertainty (question E5). Note that the literature value has its own uncertainty: the NIST WebBook average for naphthalene, −5160 ± 20 kJ mol⁻¹, is uncertain by about 0.4 %, which is larger than good run-to-run precision.</p>'},
-  {q:'Use Hess\'s law (eq. 7) to calculate Δ<sub>f</sub><i>H</i>° of your sample. Why is the relative uncertainty in Δ<sub>f</sub><i>H</i>° much larger than that in Δ<sub>c</sub><i>H</i>?', live:'dfh',
-   g:'<p>Δ<sub>f</sub><i>H</i>° is the small difference between two large numbers of similar size. The absolute uncertainty of Δ<sub>c</sub><i>H</i> (a few kJ mol⁻¹) carries over unchanged, but it is now compared with a much smaller value. For naphthalene, 5 kJ mol⁻¹ is about 0.1 % of Δ<sub>c</sub><i>H</i> but about 6 % of Δ<sub>f</sub><i>H</i>°.</p>'},
+  {q:'Use Hess\'s law (eq. 7) to calculate Δ<i>H</i>°<sub>f</sub> of your sample. Why is the relative uncertainty in Δ<i>H</i>°<sub>f</sub> much larger than that in Δ<i>H</i><sub>c</sub>?', live:'dfh',
+   g:'<p>Δ<i>H</i>°<sub>f</sub> is the small difference between two large numbers of similar size. The absolute uncertainty of Δ<i>H</i><sub>c</sub> (a few kJ mol⁻¹) carries over unchanged, but it is now compared with a much smaller value. For naphthalene, 5 kJ mol⁻¹ is about 0.1 % of Δ<i>H</i><sub>c</sub> but about 6 % of Δ<i>H</i>°<sub>f</sub>.</p>'},
   {q:'What percentage of the total energy <i>C</i><sub>cal</sub>Δ<i>T</i> in your sample runs came from the fuse wire and from nitric acid? Would leaving them out change your result by more than the run-to-run scatter?', live:'budget',
-   g:'<p>Typically the wire contributes about 0.2–0.3 % and the acid about 0.1 %. Compare their sum with the relative standard deviation of your Δ<sub>c</sub><i>u</i> values. Both corrections are always applied; the comparison shows how much error leaving them out would cause at your level of precision.</p>'},
-  {q:'Estimate the relative standard uncertainty of Δ<sub>c</sub><i>u</i> from <i>u</i>(<i>m</i>) = 0.0001 g, <i>u</i>(Δ<i>T</i>) = 0.002 K and the uncertainty of <i>C</i><sub>cal</sub> from your calibration. Which term dominates?', live:'unc',
-   g:'<p>For a product or quotient the relative uncertainties add in quadrature:</p><p>[<i>u</i>(Δ<sub>c</sub><i>u</i>)/Δ<sub>c</sub><i>u</i>]² ≈ [<i>u</i>(<i>C</i>)/<i>C</i>]² + [<i>u</i>(Δ<i>T</i>)/Δ<i>T</i>]² + [<i>u</i>(<i>m</i>)/<i>m</i>]²</p><p>For <i>u</i>(<i>C</i>) use the standard deviation of the mean of your calibration runs, <i>s</i>/√<i>n</i>. The mass term is usually negligible; the calorimeter-constant and temperature terms are of similar size and dominate.</p>'},
+   g:'<p>Typically the wire contributes about 0.2–0.3 % and the acid about 0.1 %. Compare their sum with the relative standard deviation of your Δ<i>u</i><sub>c</sub> values. Both corrections are always applied; the comparison shows how much error leaving them out would cause at your level of precision.</p>'},
+  {q:'Estimate the relative standard uncertainty of Δ<i>u</i><sub>c</sub> from <i>u</i>(<i>m</i>) = 0.0001 g, <i>u</i>(Δ<i>T</i>) = 0.002 K and the uncertainty of <i>C</i><sub>cal</sub> from your calibration. Which term dominates?', live:'unc',
+   g:'<p>For a product or quotient the relative uncertainties add in quadrature:</p><p>[<i>u</i>(Δ<i>u</i><sub>c</sub>)/Δ<i>u</i><sub>c</sub>]² ≈ [<i>u</i>(<i>C</i>)/<i>C</i>]² + [<i>u</i>(Δ<i>T</i>)/Δ<i>T</i>]² + [<i>u</i>(<i>m</i>)/<i>m</i>]²</p><p>For <i>u</i>(<i>C</i>) use the standard deviation of the mean of your calibration runs, <i>s</i>/√<i>n</i>. The mass term is usually negligible; the calorimeter-constant and temperature terms are of similar size and dominate.</p>'},
   {q:'Compare the uncorrected rise (<i>T</i><sub>max</sub> − <i>T</i><sub>fire</sub>) with the corrected Δ<i>T</i> for your runs. Explain the physical origin of the drift in the pre- and post-periods, and why its sign can change after firing.', live:'naive',
    g:'<p>Drift comes from the steady energy input of the stirrer plus heat exchange with the jacket, which is proportional to (<i>T</i><sub>jacket</sub> − <i>T</i><sub>water</sub>). Before firing the water is usually below the jacket and warms slowly; after firing it is above it and cools. Extrapolating both drifts to <i>t</i><sub>60</sub> accounts for the exchange during the rise. Use the explorer in A.5 to test your explanation.</p>'},
-  {q:'After one run you find black soot in the capsule. In which direction does this bias Δ<sub>c</sub><i>u</i>, and what should you do with the run?',
-   g:'<p>Soot is unburned carbon, so less energy was released than the mass implies. Δ<i>T</i> is too small and |Δ<sub>c</sub><i>u</i>| comes out too small (less negative). In a calibration run the same error makes <i>C</i><sub>cal</sub> too large, which would then make |Δ<sub>c</sub><i>u</i>| too large for every sample. Discard the run. Prevent it with a well-pressed pellet, full O<sub>2</sub> pressure and good wire contact.</p>'},
+  {q:'After one run you find black soot in the capsule. In which direction does this bias Δ<i>u</i><sub>c</sub>, and what should you do with the run?',
+   g:'<p>Soot is unburned carbon, so less energy was released than the mass implies. Δ<i>T</i> is too small and |Δ<i>u</i><sub>c</sub>| comes out too small (less negative). In a calibration run the same error makes <i>C</i><sub>cal</sub> too large, which would then make |Δ<i>u</i><sub>c</sub>| too large for every sample. Discard the run. Prevent it with a well-pressed pellet, full O<sub>2</sub> pressure and good wire contact.</p>'},
   {q:'Your result refers to bomb conditions (about 30 atm of O<sub>2</sub>, products partly dissolved in water), not to standard states. Describe what the Washburn corrections account for, and judge whether they matter at your level of precision.',
    g:'<p>Washburn corrections<a class="cite" href="#ref-7">7</a> convert the bomb process to the standard reaction. They account for the non-ideality of the compressed gases, the energy of dissolving CO<sub>2</sub> in the bomb water and of removing it again, and the vaporization of water into the bomb gas. For C, H, O compounds the total is typically of order 0.01–0.1 %, usually smaller than the uncertainty of a teaching-lab measurement.</p>'}
 ];
 
 const REVIEW = [
-  {q:'In a bomb calorimeter the combustion takes place at constant', o:['pressure','volume','temperature','enthalpy'], a:1, ex:'The bomb is rigid and sealed, so the measured heat is <i>q</i><sub>V</sub> = Δ<sub>c</sub><i>U</i>.'},
+  {q:'In a bomb calorimeter the combustion takes place at constant', o:['pressure','volume','temperature','enthalpy'], a:1, ex:'The bomb is rigid and sealed, so the measured heat is <i>q</i><sub>V</sub> = Δ<i>U</i><sub>c</sub>.'},
   {q:'The calorimeter constant <i>C</i><sub>cal</sub> is determined by', o:['adding the specific heats of the steel and the water','burning a standard of certified energy, such as benzoic acid, under identical conditions','measuring the electrical energy delivered by the ignition unit','dividing the water mass by Δ<i>T</i>'], a:1, ex:'A certified standard calibrates the whole assembly as it is actually used (eq. 3).'},
-  {q:'For a combustion with Δ<i>n</i><sub>g</sub> &lt; 0, Δ<sub>c</sub><i>H</i> compared with Δ<sub>c</sub><i>U</i> is', o:['less negative','equal','more negative','positive'], a:2, ex:'Δ<sub>c</sub><i>H</i> = Δ<sub>c</sub><i>U</i> + Δ<i>n</i><sub>g</sub><i>RT</i>; a negative Δ<i>n</i><sub>g</sub><i>RT</i> term makes Δ<sub>c</sub><i>H</i> more negative.'},
-  {q:'For sucrose, C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>(s) + 12 O<sub>2</sub>(g) → 12 CO<sub>2</sub>(g) + 11 H<sub>2</sub>O(l), the difference Δ<sub>c</sub><i>H</i> − Δ<sub>c</sub><i>U</i> is', o:['zero','+29.7 kJ mol⁻¹','−27.3 kJ mol⁻¹','−2.5 kJ mol⁻¹'], a:0, ex:'12 mol of O<sub>2</sub> gas are replaced by 12 mol of CO<sub>2</sub> gas, so Δ<i>n</i><sub>g</sub> = 0.'},
+  {q:'For a combustion with Δ<i>n</i><sub>g</sub> &lt; 0, Δ<i>H</i><sub>c</sub> compared with Δ<i>U</i><sub>c</sub> is', o:['less negative','equal','more negative','positive'], a:2, ex:'Δ<i>H</i><sub>c</sub> = Δ<i>U</i><sub>c</sub> + Δ<i>n</i><sub>g</sub><i>RT</i>; a negative Δ<i>n</i><sub>g</sub><i>RT</i> term makes Δ<i>H</i><sub>c</sub> more negative.'},
+  {q:'For sucrose, C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>(s) + 12 O<sub>2</sub>(g) → 12 CO<sub>2</sub>(g) + 11 H<sub>2</sub>O(l), the difference Δ<i>H</i><sub>c</sub> − Δ<i>U</i><sub>c</sub> is', o:['zero','+29.7 kJ mol⁻¹','−27.3 kJ mol⁻¹','−2.5 kJ mol⁻¹'], a:0, ex:'12 mol of O<sub>2</sub> gas are replaced by 12 mol of CO<sub>2</sub> gas, so Δ<i>n</i><sub>g</sub> = 0.'},
   {q:'The pre- and post-firing drift periods are recorded in order to', o:['let the sample dry before it burns','check that the thermometer is calibrated','measure the heat capacity of the water','correct Δ<i>T</i> for heat exchange with the jacket and for stirring energy'], a:3, ex:'The drift rates show how fast heat enters or leaves without combustion; extrapolation removes that from Δ<i>T</i> (eq. 8).'},
   {q:'In the Dickinson extrapolation used here, the drift lines are evaluated at the time when the temperature rise has reached about', o:['10 %','60 %','90 %','100 %'], a:1, ex:'Heat exchange during the rise is equivalent to that of a sudden jump at about <i>t</i><sub>60</sub>. 60 % is the point used in the Parr procedure, following Dickinson; for a purely exponential rise the exact point would be 1 − 1/e ≈ 63 %.'},
   {q:'The fuse-wire correction is subtracted because', o:['burning the wire releases energy that did not come from the sample','the wire conducts heat out of the bomb','unburned wire adds mass to the sample','the wire resistance changes the thermometer reading'], a:0, ex:'Only the energy from the sample should be divided by its mass (eq. 4).'},
-  {q:'A student records a sample mass that is 0.5 % too high. The reported Δ<sub>c</sub><i>u</i> will be', o:['unchanged, because the mass cancels','too large in magnitude by about 0.5 %','too small in magnitude by about 0.5 %','wrong in sign'], a:2, ex:'Δ<sub>c</sub><i>u</i> = −<i>q</i>/<i>m</i>; dividing the same energy by a mass that is too large gives a value that is too small in magnitude.'},
+  {q:'A student records a sample mass that is 0.5 % too high. The reported Δ<i>u</i><sub>c</sub> will be', o:['unchanged, because the mass cancels','too large in magnitude by about 0.5 %','too small in magnitude by about 0.5 %','wrong in sign'], a:2, ex:'Δ<i>u</i><sub>c</sub> = −<i>q</i>/<i>m</i>; dividing the same energy by a mass that is too large gives a value that is too small in magnitude.'},
   {q:'Most of the heat capacity of a typical bomb calorimeter (about 10.1 kJ K⁻¹) comes from', o:['the steel bomb','the oxygen gas','the stirrer and thermometer','the 2000 g of water in the bucket'], a:3, ex:'2000 g × 4.18 J g⁻¹ K⁻¹ ≈ 8.4 kJ K⁻¹, more than 80 % of the total.'},
   {q:'The enthalpy of formation of an organic compound is obtained from its enthalpy of combustion using', o:['Hess\'s law with the formation enthalpies of CO<sub>2</sub>(g) and H<sub>2</sub>O(l)','the ideal gas law','the van \'t Hoff equation','the heat capacity of the products'], a:0, ex:'Elements → compound → combustion products must equal elements → combustion products directly (eq. 7, Figure 2).'}
 ];
