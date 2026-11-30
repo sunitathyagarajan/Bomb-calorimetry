@@ -40,7 +40,9 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;margin:0;-webkit-text-size-adjust:100%}
+/* Calibri draws smaller than the previous system font: font-size-adjust keeps the old letter height (x-height 0.508) */
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;margin:0;-webkit-text-size-adjust:100%;font-size-adjust:0.508}
+button,input,select,textarea{font-size-adjust:0.508}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 input,select,textarea,button{font-family:var(--font);font-size:15px;color:var(--ink)}
 h1,h2,h3,h4{text-wrap:balance;line-height:1.25;margin:0;font-weight:600}
