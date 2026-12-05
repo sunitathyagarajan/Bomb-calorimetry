@@ -15,3 +15,7 @@ Open `index.html` in a web browser. It is a single self-contained page with no o
 - **References.**
 
 Worksheet entries and written answers are saved only in the browser that entered them. The example worksheet data, the explorer thermograms and the heat-flow animation are simulated.
+
+## License
+
+These resources are shared under the following Creative Commons License: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
